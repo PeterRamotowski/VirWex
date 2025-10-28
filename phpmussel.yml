@@ -1,0 +1,70 @@
+# phpMussel Configuration File
+
+core:
+  scan_log: ""
+  scan_log_serialized: ""
+  error_log: ""
+  outbound_request_log: ""
+  truncate: "0KB"
+  log_rotation_limit: 0
+  log_rotation_action: "Delete"
+  timezone: "SYSTEM"
+  time_offset: 0
+  time_format: "{Day}, {dd} {Mon} {yyyy} {hh}:{ii}:{ss} {tz}"
+  ipaddr: ""
+  forbid_on_block: false
+  silent_mode: false
+  lang: "en"
+  lang_override: false
+  numbers: "Latin"
+  quarantine_key: "1234567890abcdef"
+  quarantine_max_filesize: "2MB"
+  quarantine_max_usage: "64MB"
+  honeypot_mode: false
+  scan_cache_expiry: 21600
+  maintenance_mode: false
+  statistics: false
+  hide_version: false
+  disabled_channels: ""
+  default_timeout: 12
+
+signatures:
+  active: ""
+  fail_silently: false
+  fail_extensions_silently: false
+  detect_adware: true
+  detect_joke_hoax: true
+  detect_pua_pup: true
+  detect_packer_packed: true
+  detect_shell: true
+  detect_deface: true
+  detect_encryption: true
+
+files:
+  max_uploads: 20
+  filesize_limit: "10MB"
+  filesize_response: true
+  filetype_whitelist: ""
+  filetype_blacklist: ""
+  filetype_greylist: ""
+  check_archives: true
+  filesize_archives: true
+  filetype_archives: true
+  max_recursion: 5
+  block_encrypted_archives: true
+  max_files_in_archives: 0
+  chameleon_from_php: true
+  can_contain_php_file_extensions: "php,phtml,php3,php4,php5,php7,php8,phps,pht,inc,txt"
+  chameleon_from_exe: true
+  chameleon_to_archive: true
+  chameleon_to_doc: true
+  chameleon_to_img: true
+  chameleon_to_pdf: true
+  archive_file_extensions: "zip,gz,tar,7z,rar"
+  block_control_characters: false
+  corrupted_exe: true
+  decode_threshold: "512KB"
+  scannable_threshold: "32MB"
+  allow_leading_trailing_dots: false
+  block_macros: false
+  only_allow_images: false
