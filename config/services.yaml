@@ -1,0 +1,60 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    App\Application\:
+        resource: "../src/Application/*"
+        exclude:
+            - "../src/Application/**/*Response.php"
+            - "../src/Application/**/*Result.php"
+            - "../src/Application/**/*DTO.php"
+
+    App\Domain\:
+        resource: "../src/Domain/*"
+        exclude:
+            - "../src/Domain/*/Scan*.php"
+            - "../src/Domain/*/File*.php"
+            - "../src/Domain/*/Scanner*.php"
+            - "../src/Domain/**/Event/*"
+
+    App\Infrastructure\:
+        resource: "../src/Infrastructure/*"
+
+    App\:
+        resource: '../src/*'
+        exclude:
+            - '../src/Kernel.php'
+            - '../src/Application'
+            - '../src/Domain'
+            - '../src/Infrastructure'
+
+    App\Infrastructure\Scanner\ScannerFactory:
+        arguments:
+            - '@App\Infrastructure\Scanner\Adapter\PhpMalwareFinderAdapter'
+            - '@App\Infrastructure\Scanner\Adapter\Scr34mMalwareScannerAdapter'
+            - '@App\Infrastructure\Scanner\Adapter\PhpMusselAdapter'
+            - '@App\Infrastructure\Scanner\Adapter\ClamAvAdapter'
+            - '@App\Infrastructure\Scanner\Adapter\PhpAntimalwareScannerAdapter'
+
+    App\Infrastructure\Scanner\Adapter\PhpMalwareFinderAdapter: ~
+    App\Infrastructure\Scanner\Adapter\Scr34mMalwareScannerAdapter: ~
+    App\Infrastructure\Scanner\Adapter\PhpMusselAdapter: ~
+    App\Infrastructure\Scanner\Adapter\ClamAvAdapter: ~
+    App\Infrastructure\Scanner\Adapter\PhpAntimalwareScannerAdapter: ~
+
+    App\Infrastructure\Scanner\Strategy\SingleFileStrategy: ~
+    App\Infrastructure\Scanner\Strategy\MultipleFilesStrategy: ~
+    App\Infrastructure\Scanner\Strategy\ArchiveStrategy: ~
+
+    App\Infrastructure\Scanner\MalwareScannerContext:
+        arguments:
+            - '@App\Infrastructure\Scanner\ScannerFactory'
+
+    App\Application\Scanner\ScanOrchestrator: ~
+
+    App\Infrastructure\Storage\FileUploadHandler:
+        arguments:
+            $projectDir: '%kernel.project_dir%'
+
+    App\Infrastructure\Scanner\ScanStatusRepository: ~

@@ -1,0 +1,7 @@
+controllers:
+    resource: ../src/Application/
+    type: attribute
+
+infrastructure_controllers:
+    resource: ../src/Infrastructure/
+    type: attribute
