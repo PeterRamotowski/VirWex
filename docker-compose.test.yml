@@ -1,0 +1,42 @@
+services:
+  app-test:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: testing
+    environment:
+      - APP_ENV=test
+      - APP_DEBUG=1
+    volumes:
+      - .:/var/www/html
+      - malware_temp_test:/tmp/malware_scan
+    depends_on:
+      - redis-test
+      - clamav-test
+    networks:
+      - test_network
+    command: php bin/phpunit
+
+  clamav-test:
+    image: clamav/clamav:latest
+    environment:
+      - CLAMAV_NO_CLAMD=false
+    volumes:
+      - clamav_db_test:/var/lib/clamav
+    networks:
+      - test_network
+
+  redis-test:
+    image: redis:7-alpine
+    networks:
+      - test_network
+
+volumes:
+  malware_temp_test:
+    driver: local
+  clamav_db_test:
+    driver: local
+
+networks:
+  test_network:
+    driver: bridge

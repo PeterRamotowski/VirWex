@@ -1,0 +1,15 @@
+.git
+.gitignore
+README.md
+Dockerfile
+docker-compose*.yml
+.dockerignore
+.env.dist
+.env.local
+var/cache/*
+var/log/*
+var/temp/*
+uploads/*
+node_modules/
+tests/
+.phpunit.result.cache
