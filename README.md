@@ -17,6 +17,12 @@ VirWex is a web virus scanning application built on Symfony that provides multip
 - **Multilingual support**: Available in English, Spanish, French, and Polish
 - **Docker containerization**: Complete containerized environment with separate services for performance
 
+## Screenshots
+
+<img width="30%" height="auto" align="top" alt="Initial view" src="https://github.com/user-attachments/assets/9902089c-91ec-4ba2-8b9c-1dd1b5bd09ea" />
+<img width="30%" height="auto" align="top" alt="Scanning in progress" src="https://github.com/user-attachments/assets/e96bc646-68e3-42be-bc6a-399eef9ca760" />
+<img width="30%" height="auto" align="top" alt="Report with threats details" src="https://github.com/user-attachments/assets/8eac1886-fe1b-4086-a135-025d8302c5b2" />
+
 ## System Requirements
 
 - **PHP**: >= 8.2
