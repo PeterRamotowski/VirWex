@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>
+            {% block title %}
+                {{ 'page.title'|trans }}
+            {% endblock %}
+        </title>
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><circle cx=%2264%22 cy=%2264%22 r=%2250%22 fill=%22%23ff3333%22/><circle cx=%2264%22 cy=%2264%22 r=%2238%22 fill=%22%23fff%22/><circle cx=%2264%22 cy=%2264%22 r=%2224%22 fill=%22%23ff3333%22/><circle cx=%2264%22 cy=%2264%22 r=%2212%22 fill=%22%23fff%22/><circle cx=%2264%22 cy=%2230%22 r=%228%22 fill=%22%23ff3333%22/><circle cx=%2264%22 cy=%2298%22 r=%228%22 fill=%22%23ff3333%22/><circle cx=%2230%22 cy=%2264%22 r=%228%22 fill=%22%23ff3333%22/><circle cx=%2298%22 cy=%2264%22 r=%228%22 fill=%22%23ff3333%22/><circle cx=%2240%22 cy=%2240%22 r=%226%22 fill=%22%23ff3333%22/><circle cx=%2288%22 cy=%2240%22 r=%226%22 fill=%22%23ff3333%22/><circle cx=%2240%22 cy=%2288%22 r=%226%22 fill=%22%23ff3333%22/><circle cx=%2288%22 cy=%2288%22 r=%226%22 fill=%22%23ff3333%22/></svg>">
+        <link rel="stylesheet" href="/css/styles.css">
+        {% block stylesheets %}{% endblock %}
+
+        <script>
+            window.translations = {
+                'scanner.version': '{{ 'scanner.version'|trans }}',
+                'scanner.status': '{{ 'scanner.status'|trans }}',
+                'scanner.available': '{{ 'scanner.available'|trans }}',
+                'scanner.unavailable': '{{ 'scanner.unavailable'|trans }}',
+                'error.loading_scanner_status': '{{ 'error.loading_scanner_status'|trans }}',
+                'error.general': '{{ 'error.general'|trans }}',
+                'error.scan_occurred': '{{ 'error.scan_occurred'|trans }}',
+                'error.title': '{{ 'error.title'|trans }}',
+                'error.checking_status': '{{ 'error.checking_status'|trans }}',
+                'error.auto_check_failed': '{{ 'error.auto_check_failed'|trans }}',
+                'scan.completed': '{{ 'scan.completed'|trans }}',
+                'scan.failed': '{{ 'scan.failed'|trans }}',
+                'scan.status': '{{ 'scan.status'|trans }}',
+                'scan.id': '{{ 'scan.id'|trans }}',
+                'scan.still_processing': '{{ 'scan.still_processing'|trans }}',
+                'scan.checking_auto': '{{ 'scan.checking_auto'|trans }}',
+                'scan.refresh_status': '{{ 'scan.refresh_status'|trans }}',
+                'status.infected': '{{ 'status.infected'|trans }}',
+                'status.clean': '{{ 'status.clean'|trans }}',
+                'status.label': '{{ 'status.label'|trans }}',
+                'threats.detected': '{{ 'threats.detected'|trans }}'
+            };
+        </script>
+
+        {% block javascripts %}{% endblock %}
+    </head>
+    <body>
+        <svg style="display: none;">
+            <defs>
+                <symbol id="virus-icon" viewBox="0 0 128 128">
+                    <circle cx="64" cy="64" r="50" fill="#ff3333" />
+                    <circle cx="64" cy="64" r="38" fill="#fff" />
+                    <circle cx="64" cy="64" r="24" fill="#ff3333" />
+                    <circle cx="64" cy="64" r="12" fill="#fff" />
+                    <circle cx="64" cy="30" r="8" fill="#ff3333" />
+                    <circle cx="64" cy="98" r="8" fill="#ff3333" />
+                    <circle cx="30" cy="64" r="8" fill="#ff3333" />
+                    <circle cx="98" cy="64" r="8" fill="#ff3333" />
+                    <circle cx="40" cy="40" r="6" fill="#ff3333" />
+                    <circle cx="88" cy="40" r="6" fill="#ff3333" />
+                    <circle cx="40" cy="88" r="6" fill="#ff3333" />
+                    <circle cx="88" cy="88" r="6" fill="#ff3333" />
+                </symbol>
+            </defs>
+        </svg>
+
+        <header class="header">
+            <div class="header-content">
+                <svg class="header-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+                    <use href="#virus-icon" />
+                </svg>
+                <h1>
+                    {{ 'page.title'|trans }}
+                </h1>
+                <div class="language-switcher">
+                    {% set current_locale = app.request.locale %}
+                    <button class="language-toggle" id="language-toggle">
+                        <svg class="globe-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="2" y1="12" x2="22" y2="12"></line>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                        </svg>
+                        <span>{{ 'language.code'|trans }}</span>
+                        <svg class="chevron-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="language-dropdown" id="language-dropdown">
+                        {% for locale in available_locales %}
+                            <a href="{{ path('change_locale', {'locale': locale}) }}" 
+                               class="language-option{% if locale == current_locale %} active{% endif %}"
+                               data-locale="{{ locale }}">
+                                <span class="language-name">{{ ('language.name')|trans({}, 'messages', locale) }}</span>
+                                <span class="language-code">{{ ('language.code')|trans({}, 'messages', locale) }}</span>
+                                {% if locale == current_locale %}
+                                    <svg class="check-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                {% endif %}
+                            </a>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="container">
+            <div class="scanner-status">
+                <h3>
+                    {{ 'scanner.available_scanners'|trans }}
+                </h3>
+                <div id="scanner-status-list">
+                    <div class="loading">
+                        {{ 'scanner.loading_status'|trans }}
+                    </div>
+                </div>
+            </div>
+
+            <h3>
+                {{ 'form.scan_heading'|trans }}
+            </h3>
+            {{ form_start(form, {'attr': {'id': 'file-form', 'novalidate': 'novalidate' }}
+            ) }}
+            <div class="form-group">
+                {{ form_label(form.file) }}
+                {{ form_widget(form.file, {'attr': {'id': 'file' }}
+                ) }}
+                {{ form_errors(form.file) }}
+            </div>
+
+            <div class="scanner-selection">
+                {{ form_label(form.scanners) }}
+                {{ form_widget(form.scanners, {'attr': {'class': 'scanner-checkboxes' }}
+                ) }}
+                {{ form_errors(form.scanners) }}
+            </div>
+
+            {{ form_rest(form) }}
+            <button type="submit">
+                {{ 'form.submit'|trans }}
+            </button>
+            {{ form_end(form, {'render_rest': false}) }}
+
+            <div class="loading" id="loading">
+                <div class="virus-scanner-animation">
+                    <svg class="virus-icon spinner" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+                        <use href="#virus-icon" />
+                    </svg>
+                </div>
+                <p>
+                    {{ 'scan.in_progress'|trans }}
+                </p>
+            </div>
+
+            <div class="scan-status" id="scan-status">
+                <div id="scan-status-content"></div>
+            </div>
+
+            <div class="results" id="results">
+                <h3>
+                    {{ 'scan.results'|trans }}
+                </h3>
+                <div id="results-content"></div>
+            </div>
+        </div>
+
+        <script src="/js/scanner.js"></script>
+    </body>
+</html>

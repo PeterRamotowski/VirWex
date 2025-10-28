@@ -1,0 +1,456 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding-top: 90px;
+    background-color: #f5f5f5;
+}
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(135deg, #962530 0%, #550b12 100%);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    z-index: 1000;
+    padding: 0;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.header-logo {
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+}
+
+.header h1 {
+    margin: 0;
+    color: white;
+    font-size: 28px;
+    font-weight: 600;
+    flex: 1;
+}
+
+.language-switcher {
+    position: relative;
+    margin-left: auto;
+}
+
+.language-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: rgba(255, 255, 255, 0.15);
+    color: white;
+    padding: 8px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.language-toggle:hover {
+    background-color: rgba(255, 255, 255, 0.25);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.language-toggle .globe-icon,
+.language-toggle .chevron-icon {
+    flex-shrink: 0;
+}
+
+.language-toggle .chevron-icon {
+    transition: transform 0.2s ease;
+}
+
+.language-switcher.active .language-toggle .chevron-icon {
+    transform: rotate(180deg);
+}
+
+.language-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    min-width: 200px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.2s ease;
+    z-index: 1001;
+}
+
+.language-switcher.active .language-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.language-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    color: #333;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.language-option:first-child {
+    border-radius: 8px 8px 0 0;
+}
+
+.language-option:last-child {
+    border-bottom: none;
+    border-radius: 0 0 8px 8px;
+}
+
+.language-option:hover {
+    background-color: #f5f5f5;
+}
+
+.language-option.active {
+    background-color: #fff5f5;
+    color: #962530;
+}
+
+.language-option .language-name {
+    flex: 1;
+    font-weight: 500;
+}
+
+.language-option .language-code {
+    font-size: 12px;
+    color: #666;
+    font-weight: 600;
+}
+
+.language-option.active .language-code {
+    color: #962530;
+}
+
+.language-option .check-icon {
+    color: #962530;
+    flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+    .header-content {
+        padding: 12px 15px;
+    }
+    
+    .header h1 {
+        font-size: 20px;
+    }
+    
+    .header-logo {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .language-toggle span {
+        display: none;
+    }
+    
+    .language-toggle {
+        padding: 8px 12px;
+    }
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+input[type="file"], input[type="text"], select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+.scanner-selection {
+    margin: 15px 0;
+}
+.scanner-selection label {
+    display: inline-block;
+    font-weight: normal;
+    margin-right: 20px;
+}
+button {
+    background-color: #962530;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+}
+button:hover {
+    background-color: #550b12;
+}
+
+.results {
+    margin-top: 40px;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.results.active {
+    display: block;
+    opacity: 1;
+}
+.result-item {
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: white;
+    border-radius: 4px;
+    border-left: 4px solid #28a745;
+}
+.result-item.infected {
+    border-left-color: #962530;
+}
+.file-result-group {
+    margin-top: 30px;
+    margin-bottom: 40px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+.file-result-header {
+    padding: 20px;
+    border-left: 5px solid #28a745;
+    background-color: #f8f9fa;
+}
+.file-result-header.infected {
+    border-left-color: #962530;
+    background-color: #fff5f5;
+}
+.file-result-header h4 {
+    margin: 0 0 10px 0;
+    font-size: 22px;
+    word-break: break-all;
+}
+.file-result-header p {
+    margin: 5px 0;
+}
+.file-result-header.infected .file-header-content strong {
+    color: #dc3545;
+}
+.threats-preview {
+    margin-top: 10px;
+    padding: 10px;
+    background-color: #fff3cd;
+    border-left: 3px solid #ffc107;
+    border-radius: 4px;
+    font-size: 14px;
+}
+.scanner-results {
+    padding: 0;
+}
+.scanner-result-item {
+    padding: 15px 30px;
+    border-bottom: 1px solid #e9ecef;
+    background-color: white;
+}
+.scanner-result-item:last-child {
+    border-bottom: none;
+}
+.scanner-result-item.infected {
+    background-color: #fff5f5;
+}
+.scanner-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+.scanner-header strong {
+    font-size: 16px;
+    color: #333;
+}
+.status-badge {
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+}
+.badge-success {
+    background-color: #d4edda;
+    color: #155724;
+}
+.badge-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+.execution-time {
+    margin-left: auto;
+    color: #6c757d;
+    font-size: 14px;
+}
+.threats-detail {
+    margin-top: 10px;
+    padding: 10px;
+    background-color: #fff3cd;
+    color: #666;
+    border-left: 3px solid #962530;
+    border-radius: 4px;
+}
+.threats-detail ul {
+    margin: 5px 0 0 0;
+    padding-left: 20px;
+}
+.threats-detail li {
+    margin: 3px 0;
+}
+.threats-detail code {
+    background-color: #f4f4f4;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-family: monospace;
+    font-size: 12px;
+}
+.threats-detail em {
+    color: #666;
+    font-size: 13px;
+}
+.error-message {
+    margin-top: 10px;
+    padding: 10px;
+    background-color: #f8d7da;
+    border-left: 3px solid #962530;
+    border-radius: 4px;
+    color: #721c24;
+}
+.scanner-status {
+    background-color: #e9ecef;
+    padding: 20px;
+    border-radius: 4px;
+    margin-bottom: 30px;
+}
+
+.scan-status {
+    display: none;
+    margin-top: 20px;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.scan-status.active {
+    display: block;
+    opacity: 1;
+}
+.status-item {
+    margin-bottom: 10px;
+    padding: 8px;
+    background-color: white;
+    border-radius: 4px;
+}
+.status-available {
+    border-left: 4px solid #28a745;
+}
+.status-unavailable {
+    border-left: 4px solid #962530;
+}
+
+.loading {
+    display: none;
+    text-align: center;
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+.loading.active {
+    display: block;
+    opacity: 1;
+}
+.loading p {
+    margin-top: 20px;
+    font-size: 18px;
+    color: #333;
+    font-weight: 500;
+}
+
+.spinner {
+    display: inline-block;
+    width: 60px;
+    height: 60px;
+    border: 6px solid #f3f3f3;
+    border-top: 6px solid #dc3545;
+    border-radius: 50%;
+    transform-origin: 0 0;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg) translate(-50%, -50%); }
+    100% { transform: rotate(360deg) translate(-50%, -50%); }
+}
+
+.virus-scanner-animation {
+    display: inline-block;
+    position: relative;
+    width: 80px;
+    height: 80px;
+}
+
+.virus-scanner-animation .virus-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 40px;
+}
+
+.alert {
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+}
+.alert-info {
+    color: #004085;
+    background-color: #cce5ff;
+    border-color: #b8daff;
+}
+.alert-danger {
+    color: #962530;
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+}
+.alert h4 {
+    margin-top: 0;
+}
+.alert button {
+    margin-top: 10px;
+}
