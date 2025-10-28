@@ -1,0 +1,47 @@
+page:
+    title: "VirWex - Scanner antivirus Web"
+
+language:
+    name: "Français"
+    code: "FR"
+
+scanner:
+    version: "Version"
+    status: "Statut"
+    available: "Disponible"
+    unavailable: "Indisponible"
+    available_scanners: "Scanners disponibles :"
+    loading_status: "Chargement de l'état du scanner..."
+
+form:
+    scan_heading: "Scanner un fichier unique ou une archive"
+    submit: "Lancer l'analyse"
+    file_label: "Sélectionner un fichier :"
+    scanners_label: "Sélectionner les scanners :"
+
+scan:
+    completed: "Analyse terminée"
+    failed: "L'analyse a échoué"
+    status: "État de l'analyse"
+    id: "ID de l'analyse"
+    still_processing: "L'analyse est toujours"
+    checking_auto: "Vérification automatique..."
+    refresh_status: "Actualiser l'état"
+    in_progress: "Analyse en cours..."
+    results: "Résultats de l'analyse :"
+
+error:
+    general: "Erreur :"
+    loading_scanner_status: "Erreur lors du chargement de l'état du scanner :"
+    scan_occurred: "Une erreur s'est produite lors de l'analyse : "
+    title: "Erreur"
+    checking_status: "Erreur lors de la vérification de l'état de l'analyse :"
+    auto_check_failed: "La vérification automatique a échoué :"
+
+status:
+    infected: "INFECTÉ"
+    clean: "PROPRE"
+    label: "Statut"
+
+threats:
+    detected: "Menaces détectées"

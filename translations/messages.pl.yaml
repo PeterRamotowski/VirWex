@@ -1,0 +1,48 @@
+page:
+    title: "VirWex - Net Wirus Skaner"
+
+language:
+    name: "Polski"
+    code: "PL"
+
+scanner:
+    version: "Wersja"
+    status: "Status"
+    available: "Dostępny"
+    unavailable: "Niedostępny"
+    available_scanners: "Dostępne skanery:"
+    loading_status: "Ładowanie statusu skanera..."
+
+form:
+    scan_heading: "Skanuj pojedynczy plik lub archiwum"
+    submit: "Rozpocznij skanowanie"
+    file_label: "Wybierz plik:"
+    scanners_label: "Wybierz skanery:"
+
+scan:
+    completed: "Skanowanie zakończone"
+    failed: "Skanowanie nie powiodło się"
+    status: "Status skanowania"
+    id: "ID skanowania"
+    still_processing: "Skanowanie wciąż trwa"
+    checking_auto: "Sprawdzanie automatyczne..."
+    refresh_status: "Odśwież status"
+    in_progress: "Skanowanie w toku..."
+    results: "Wyniki skanowania:"
+
+error:
+    general: "Błąd:"
+    loading_scanner_status: "Błąd ładowania statusu skanera:"
+    scan_occurred: "Wystąpił błąd podczas skanowania: "
+    title: "Błąd"
+    checking_status: "Błąd sprawdzania statusu skanowania:"
+    auto_check_failed: "Automatyczne sprawdzenie nie powiodło się:"
+
+status:
+    infected: "ZAINFEKOWANY"
+    clean: "CZYSTY"
+    label: "Status"
+
+threats:
+    detected: "Wykryte zagrożenia"
+

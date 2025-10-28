@@ -1,0 +1,48 @@
+page:
+    title: "VirWex - Virus Web Scanner"
+
+language:
+    name: "English"
+    code: "EN"
+
+scanner:
+    version: "Version"
+    status: "Status"
+    available: "Available"
+    unavailable: "Unavailable"
+    available_scanners: "Available scanners:"
+    loading_status: "Loading scanner status..."
+
+form:
+    scan_heading: "Scan single file or archive"
+    submit: "Init scan"
+    file_label: "Select file:"
+    scanners_label: "Select scanners:"
+
+scan:
+    completed: "Scan completed"
+    failed: "Scan failed"
+    status: "Scan status"
+    id: "Scan ID"
+    still_processing: "Scan is still"
+    checking_auto: "Checking automatically..."
+    refresh_status: "Refresh status"
+    in_progress: "Scanning in progress..."
+    results: "Scan results:"
+
+error:
+    general: "Error:"
+    loading_scanner_status: "Error loading scanner status:"
+    scan_occurred: "An error occurred during scanning: "
+    title: "Error"
+    checking_status: "Error checking scan status:"
+    auto_check_failed: "Auto-check failed:"
+
+status:
+    infected: "INFECTED"
+    clean: "CLEAN"
+    label: "Status"
+
+threats:
+    detected: "Detected threats"
+

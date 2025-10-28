@@ -1,0 +1,47 @@
+page:
+    title: "VirWex - Escáner web antivirus"
+
+language:
+    name: "Español"
+    code: "ES"
+
+scanner:
+    version: "Versión"
+    status: "Estado"
+    available: "Disponible"
+    unavailable: "No disponible"
+    available_scanners: "Escáneres disponibles:"
+    loading_status: "Cargando estado del escáner..."
+
+form:
+    scan_heading: "Escanear archivo individual o archivo comprimido"
+    submit: "Iniciar escaneo"
+    file_label: "Seleccionar archivo:"
+    scanners_label: "Seleccionar escáneres:"
+
+scan:
+    completed: "Escaneo completado"
+    failed: "El escaneo falló"
+    status: "Estado del escaneo"
+    id: "ID del escaneo"
+    still_processing: "El escaneo está todavía"
+    checking_auto: "Verificando automáticamente..."
+    refresh_status: "Actualizar estado"
+    in_progress: "Escaneo en progreso..."
+    results: "Resultados del escaneo:"
+
+error:
+    general: "Error:"
+    loading_scanner_status: "Error al cargar el estado del escáner:"
+    scan_occurred: "Ocurrió un error durante el escaneo: "
+    title: "Error"
+    checking_status: "Error al verificar el estado del escaneo:"
+    auto_check_failed: "La verificación automática falló:"
+
+status:
+    infected: "INFECTADO"
+    clean: "LIMPIO"
+    label: "Estado"
+
+threats:
+    detected: "Amenazas detectadas"
