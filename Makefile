@@ -19,8 +19,9 @@ up: ## Start the production environment
 down: ## Stop all containers
 	docker compose down
 
-test: ## Run tests
-	docker compose -f docker-compose.test.yml run --rm app-test
+test: ## Run tests (with cleaner output)
+	@chmod +x scripts/tests.sh
+	@./scripts/tests.sh
 
 clean: ## Clean up containers and volumes
 	docker compose down -v

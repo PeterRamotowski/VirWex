@@ -14,6 +14,13 @@
 /.phpunit.cache/
 ###< phpunit/phpunit ###
 
+###> test fixtures ###
+tests/Fixtures/*.php
+tests/Fixtures/*.txt
+!tests/Fixtures/clean.php
+!tests/Fixtures/FixtureGenerator.php
+###< test fixtures ###
+
 .composer
 .symfony5
 /phpmussel-*
