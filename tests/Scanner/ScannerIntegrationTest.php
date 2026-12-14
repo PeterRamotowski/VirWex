@@ -53,7 +53,6 @@ class ScannerIntegrationTest extends TestCase
             array_keys($availableScanners)
         );
 
-        $this->assertIsArray($results);
         $this->assertNotEmpty($results);
         $this->assertArrayHasKey($testFile, $results);
 
@@ -87,7 +86,6 @@ class ScannerIntegrationTest extends TestCase
             array_keys($availableScanners)
         );
 
-        $this->assertIsArray($results);
         $this->assertArrayHasKey($maliciousFile, $results);
 
         $fileResults = $results[$maliciousFile];
@@ -141,7 +139,6 @@ class ScannerIntegrationTest extends TestCase
             array_keys($availableScanners)
         );
 
-        $this->assertIsArray($allResults);
         $this->assertCount(2, $allResults);
 
         // Verify clean file results
@@ -173,7 +170,6 @@ class ScannerIntegrationTest extends TestCase
     {
         $availableScanners = $this->scannerContext->getAvailableScanners();
 
-        $this->assertIsArray($availableScanners);
         $this->assertNotEmpty(
             $availableScanners,
             'At least one scanner should be available in the test environment'
@@ -208,7 +204,6 @@ class ScannerIntegrationTest extends TestCase
             $selectedScanner
         );
 
-        $this->assertIsArray($results);
         $this->assertArrayHasKey($testFile, $results);
 
         $fileResults = $results[$testFile];
@@ -272,8 +267,6 @@ class ScannerIntegrationTest extends TestCase
                 array_keys($availableScanners)
             );
 
-            $this->assertIsArray($results);
-
             // If results exist, they should not be marked as infected
             if (!empty($results) && isset($results[$invalidFile])) {
                 $fileResults = $results[$invalidFile];
@@ -281,10 +274,12 @@ class ScannerIntegrationTest extends TestCase
                     $this->assertNotNull($result);
                     $this->assertFalse($result->isInfected());
                 }
+            } else {
+                $this->addToAssertionCount(1);
             }
         } catch (\RuntimeException $e) {
             // It's acceptable for scanners to throw exception for non-existent files
-            $this->assertTrue(true, 'Scanner gracefully handled invalid file with exception');
+            $this->addToAssertionCount(1);
         }
     }
 
@@ -370,7 +365,6 @@ class ScannerIntegrationTest extends TestCase
         $endTime = microtime(true);
         $executionTime = $endTime - $startTime;
 
-        $this->assertIsArray($results);
         $this->assertArrayHasKey($testFile, $results);
         $this->assertNotEmpty($results[$testFile]);
 

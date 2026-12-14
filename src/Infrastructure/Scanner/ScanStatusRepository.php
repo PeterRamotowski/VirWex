@@ -67,7 +67,8 @@ class ScanStatusRepository
         foreach ($scannerTypes as $scannerType) {
             $cacheKey = self::RESULT_KEY_PREFIX . "{$scanId}_{$scannerType}";
             try {
-                $scannerStatus = $this->cache->get($cacheKey, function () {
+                /** @var array<string, mixed>|null $scannerStatus */
+                $scannerStatus = $this->cache->get($cacheKey, static function (): ?array {
                     return null;
                 });
 
@@ -152,7 +153,8 @@ class ScanStatusRepository
         foreach ($scannerTypes as $scannerType) {
             $cacheKey = self::RESULT_KEY_PREFIX . "{$scanId}_{$scannerType}";
             try {
-                $status = $this->cache->get($cacheKey, function () {
+                /** @var array<string, mixed>|null $status */
+                $status = $this->cache->get($cacheKey, static function (): ?array {
                     return null;
                 });
 

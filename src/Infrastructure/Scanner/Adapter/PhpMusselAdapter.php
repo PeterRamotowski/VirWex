@@ -141,7 +141,7 @@ class PhpMusselAdapter implements ScannerAdapterInterface
             $isInfected = !empty($threats);
 
             $metadata['phpmussel_codes'] = $codes;
-            $metadata['phpmussel_messages'] = $loader->ScanResultsText ?? [];
+            $metadata['phpmussel_messages'] = $loader->ScanResultsText;
             if (!empty($loader->Errors)) {
                 $metadata['phpmussel_internal_errors'] = $loader->Errors;
             }
@@ -188,7 +188,7 @@ class PhpMusselAdapter implements ScannerAdapterInterface
         }
 
         $version = 'Unknown';
-        if ($this->loader instanceof phpMusselLoader && isset($this->loader->ScriptVersion)) {
+        if ($this->loader instanceof phpMusselLoader && $this->loader->ScriptVersion !== '') {
             $version = $this->loader->ScriptVersion;
         }
 
@@ -264,7 +264,7 @@ class PhpMusselAdapter implements ScannerAdapterInterface
                 }
 
                 $relativePath = substr($pathName, $baseLength);
-                if ($relativePath === false || $relativePath === '') {
+                if ($relativePath === '') {
                     continue;
                 }
 
@@ -369,7 +369,7 @@ class PhpMusselAdapter implements ScannerAdapterInterface
         $normalized = str_replace(["\r\n", "\r"], "\n", $message);
         $parts = [];
 
-        if (preg_match_all('/Detected\s+([^!]+)!/i', $normalized, $matches) && !empty($matches[1])) {
+        if (preg_match_all('/Detected\s+([^!]+)!/i', $normalized, $matches) > 0) {
             $parts = $this->filterDetections($matches[1]);
         }
 

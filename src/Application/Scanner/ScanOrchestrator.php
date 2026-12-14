@@ -38,8 +38,7 @@ class ScanOrchestrator
                 $originalFilename,
                 $scannerType,
                 count($scannersToUse),
-                [],
-                'file'
+                []
             );
             $this->messageBus->dispatch($message);
         }

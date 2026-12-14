@@ -240,24 +240,4 @@ class ClamAvAdapter implements ScannerAdapterInterface
             'metadata' => $metadata,
         ];
     }
-
-    /**
-     * Alternative method: scan using file path (requires shared filesystem)
-     * This is faster but requires that ClamAV can access the file path
-     */
-    private function scanFilePath(string $filePath): string
-    {
-        $socket = @fsockopen($this->host, $this->port, $errno, $errstr, $this->timeout);
-        if (! $socket) {
-            throw new \RuntimeException("Cannot connect to ClamAV daemon: $errstr ($errno)");
-        }
-
-        // Send SCAN command with file path
-        fwrite($socket, "SCAN $filePath\n");
-
-        $response = trim(fgets($socket));
-        fclose($socket);
-
-        return $response;
-    }
 }

@@ -51,7 +51,6 @@ class ScannerDetectionTest extends TestCase
         foreach ($this->scanners as $scannerName => $scanner) {
             if (!$scanner->isAvailable()) {
                 $this->markTestSkipped("Scanner {$scannerName} is not available");
-                continue;
             }
 
             $result = $scanner->scan($cleanFile);
