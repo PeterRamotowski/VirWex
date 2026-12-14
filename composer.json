@@ -1,7 +1,7 @@
 {
     "name": "virwex/virwex",
     "type": "project",
-    "license": "MIT",
+    "license": "GPL-2.0-only",
     "minimum-stability": "stable",
     "prefer-stable": true,
     "require": {
@@ -14,26 +14,27 @@
         "phpmussel/core": "^3.4",
         "phpmussel/web": "^3.4",
         "scr34m/php-malware-scanner": "^1.0",
-        "symfony/console": "7.3.*",
-        "symfony/dotenv": "7.3.*",
-        "symfony/filesystem": "7.3.*",
+        "symfony/console": "7.4.*",
+        "symfony/dotenv": "7.4.*",
+        "symfony/filesystem": "7.4.*",
         "symfony/flex": "^2",
-        "symfony/form": "7.3.*",
-        "symfony/framework-bundle": "7.3.*",
-        "symfony/messenger": "7.3.*",
-        "symfony/process": "7.3.*",
-        "symfony/redis-messenger": "7.3.*",
-        "symfony/runtime": "7.3.*",
-        "symfony/translation": "7.3.*",
-        "symfony/twig-bundle": "7.3.*",
-        "symfony/validator": "7.3.*",
-        "symfony/yaml": "7.3.*"
+        "symfony/form": "7.4.*",
+        "symfony/framework-bundle": "7.4.*",
+        "symfony/messenger": "7.4.*",
+        "symfony/process": "7.4.*",
+        "symfony/redis-messenger": "7.4.*",
+        "symfony/runtime": "7.4.*",
+        "symfony/translation": "7.4.*",
+        "symfony/twig-bundle": "7.4.*",
+        "symfony/validator": "7.4.*",
+        "symfony/yaml": "7.4.*"
     },
     "require-dev": {
-        "phpunit/phpunit": "*",
-        "symfony/debug-bundle": "7.3.*",
-        "symfony/stopwatch": "7.3.*",
-        "symfony/web-profiler-bundle": "7.3.*"
+        "phpstan/phpstan": "^2.4",
+        "phpunit/phpunit": "^12.4",
+        "symfony/debug-bundle": "7.4.*",
+        "symfony/stopwatch": "7.4.*",
+        "symfony/web-profiler-bundle": "7.4.*"
     },
     "config": {
         "allow-plugins": {
@@ -97,7 +98,7 @@
             "@phpunit"
         ],
         "phpstan": [
-            "phpstan analyse src tests -c phpstan.neon"
+            "phpstan analyse src tests -c phpstan.neon --memory-limit=512M"
         ],
         "phpunit": [
             "phpunit"
@@ -109,7 +110,7 @@
     "extra": {
         "symfony": {
             "allow-contrib": false,
-            "require": "7.3.*"
+            "require": "7.4.*"
         }
     }
 }
