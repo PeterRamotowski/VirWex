@@ -1,0 +1,47 @@
+page:
+    title: "VirWex - Web-virusscanner"
+
+language:
+    name: "Nederlands"
+    code: "NL"
+
+scanner:
+    version: "Versie"
+    status: "Status"
+    available: "Beschikbaar"
+    unavailable: "Niet beschikbaar"
+    available_scanners: "Beschikbare scanners:"
+    loading_status: "Scannerstatus laden..."
+
+form:
+    scan_heading: "Enkel bestand of archief scannen"
+    submit: "Scan starten"
+    file_label: "Bestand selecteren:"
+    scanners_label: "Scanners selecteren:"
+
+scan:
+    completed: "Scan voltooid"
+    failed: "Scan mislukt"
+    status: "Scanstatus"
+    id: "Scan-ID"
+    still_processing: "Scan is nog"
+    checking_auto: "Automatisch controleren..."
+    refresh_status: "Status vernieuwen"
+    in_progress: "Scannen bezig..."
+    results: "Scanresultaten:"
+
+error:
+    general: "Fout:"
+    loading_scanner_status: "Fout bij het laden van de scannerstatus:"
+    scan_occurred: "Er is een fout opgetreden tijdens het scannen: "
+    title: "Fout"
+    checking_status: "Fout bij het controleren van de scanstatus:"
+    auto_check_failed: "Automatische controle mislukt:"
+
+status:
+    infected: "GEÏNFECTEERD"
+    clean: "SCHOON"
+    label: "Status"
+
+threats:
+    detected: "Gedetecteerde bedreigingen"

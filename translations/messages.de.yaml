@@ -1,0 +1,47 @@
+page:
+    title: "VirWex - Web-Virenscanner"
+
+language:
+    name: "Deutsch"
+    code: "DE"
+
+scanner:
+    version: "Version"
+    status: "Status"
+    available: "Verfügbar"
+    unavailable: "Nicht verfügbar"
+    available_scanners: "Verfügbare Scanner:"
+    loading_status: "Scanner-Status wird geladen..."
+
+form:
+    scan_heading: "Einzelne Datei oder Archiv scannen"
+    submit: "Scan starten"
+    file_label: "Datei auswählen:"
+    scanners_label: "Scanner auswählen:"
+
+scan:
+    completed: "Scan abgeschlossen"
+    failed: "Scan fehlgeschlagen"
+    status: "Scan-Status"
+    id: "Scan-ID"
+    still_processing: "Scan ist noch"
+    checking_auto: "Automatische Überprüfung..."
+    refresh_status: "Status aktualisieren"
+    in_progress: "Scan läuft..."
+    results: "Scan-Ergebnisse:"
+
+error:
+    general: "Fehler:"
+    loading_scanner_status: "Fehler beim Laden des Scanner-Status:"
+    scan_occurred: "Beim Scannen ist ein Fehler aufgetreten: "
+    title: "Fehler"
+    checking_status: "Fehler beim Überprüfen des Scan-Status:"
+    auto_check_failed: "Automatische Überprüfung fehlgeschlagen:"
+
+status:
+    infected: "INFIZIERT"
+    clean: "SAUBER"
+    label: "Status"
+
+threats:
+    detected: "Erkannte Bedrohungen"

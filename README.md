@@ -21,7 +21,7 @@ VirWex is a web virus scanning application built on Symfony that provides multip
 - **Real-time monitoring**: Live status updates via Server-Sent Events (SSE) with automatic AJAX polling fallback
 - **SHA-256 deduplication & report export**: Caches recent results by file SHA-256 hash and supports downloading reports in JSON and SARIF 2.1.0 formats
 - **Security hardening**: Zip-Slip/symlink protection for archive scanning, sliding-window rate limiting on uploads, and orphaned temp-file cleanup (`bin/console scanner:cleanup-temp`)
-- **Multilingual support**: Available in English, Spanish, French, and Polish
+- **Multilingual support**: Available in English, Spanish, French, Polish, German, and Dutch
 - **Docker containerization**: Complete containerized environment with separate services for performance
 
 ## Screenshots
@@ -141,6 +141,8 @@ make logs
 - Spanish (es)
 - French (fr)
 - Polish (pl)
+- German (de)
+- Dutch (nl)
 
 ## License
 

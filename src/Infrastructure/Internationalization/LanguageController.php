@@ -9,7 +9,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 class LanguageController extends AbstractController
 {
-    #[Route('/change-locale/{locale}', name: 'change_locale', requirements: ['locale' => 'en|es|fr|pl'])]
+    #[Route('/change-locale/{locale}', name: 'change_locale', requirements: ['locale' => 'en|es|fr|pl|de|nl'])]
     public function changeLocale(string $locale, Request $request): Response
     {
         $session = $request->getSession();

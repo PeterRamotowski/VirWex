@@ -5,4 +5,4 @@ framework:
         fallbacks:
             - en
         providers:
-    enabled_locales: ['en', 'es', 'fr', 'pl']
+    enabled_locales: ['en', 'es', 'fr', 'pl', 'de', 'nl']
