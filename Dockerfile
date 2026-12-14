@@ -60,7 +60,7 @@ FROM composer:2 AS composer-stage
 
 WORKDIR /app
 
-COPY composer.json ./
+COPY composer.json composer.lock ./
 
 RUN composer install \
     --no-dev \
@@ -115,7 +115,7 @@ RUN mkdir -p phpmussel-cache phpmussel-quarantine && \
     chmod -R 775 phpmussel-cache phpmussel-quarantine phpmussel-signatures
 
 RUN curl -sS https://get.symfony.com/cli/installer | bash && \
-    mv /root/.symfony*/bin/symfony /usr/local/bin/symfony
+    mv /root/.config/symfony-cli/bin/symfony /usr/local/bin/symfony
 
 ENV APP_ENV=prod
 ENV APP_DEBUG=0

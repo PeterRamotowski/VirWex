@@ -70,6 +70,7 @@ services:
       target: development
     environment:
       - HOME=/var/www/html
+    user: "${UID:-1000}:${GID:-1000}"
     volumes:
       - .:/var/www/html
       - malware_temp:/tmp/malware_scan
