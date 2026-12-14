@@ -10,10 +10,17 @@ VirWex is a web virus scanning application built on Symfony that provides multip
   - **AMWScan (PHP-Antimalware-Scanner)**: Malware detection using heuristic analysis
   - **scr34m PHP Malware Scanner**: Specialized PHP malware detection
   - **ClamAV**: Industry-standard antivirus engine with real-time updates
-  - **PHP Malware Finder**: YARA-based malware detection
+  - **PHP Malware Finder**: YARA-based PHP malware detection
+  - **YARA-X + YARA-Forge Core**: Rust-based YARA engine with curated YARA-Forge Core rules
+  - **Trivy**: Secret and vulnerability detection for uploaded files and archives
+  - **Document Analyzer (Office/PDF)**: Office VBA macro detection (`oletools`/`mraptor`) and PDF active-content heuristics
+  - **MalwareBazaar (SHA-256, opt-in)**: Hash-only lookup against abuse.ch (`ENABLE_MALWAREBAZAAR=true` + `MALWAREBAZAAR_AUTH_KEY`)
+  - **VirusTotal (SHA-256, opt-in)**: Hash-only lookup against VirusTotal API v3 (`VIRUSTOTAL_API_KEY`)
 
 - **Asynchronous processing**: Queue-based scanning using Symfony Messenger and Redis for handling multiple concurrent scans
-- **Real-time monitoring**: Live status updates and progress tracking during scans
+- **Real-time monitoring**: Live status updates via Server-Sent Events (SSE) with automatic AJAX polling fallback
+- **SHA-256 deduplication & report export**: Caches recent results by file SHA-256 hash and supports downloading reports in JSON and SARIF 2.1.0 formats
+- **Security hardening**: Zip-Slip/symlink protection for archive scanning, sliding-window rate limiting on uploads, and orphaned temp-file cleanup (`bin/console scanner:cleanup-temp`)
 - **Multilingual support**: Available in English, Spanish, French, and Polish
 - **Docker containerization**: Complete containerized environment with separate services for performance
 
@@ -94,11 +101,21 @@ The application runs the following services:
 
 ### Asynchronous scanning flow
 
-1. File upload - temporary storage
+1. File upload - temporary storage (rate-limited, SHA-256 hashed for deduplication)
 2. Scan request queued via Symfony Messenger
 3. Background workers process scans in parallel
-4. Real-time status updates via AJAX polling
-5. Results aggregated and displayed
+4. Real-time status updates via Server-Sent Events (SSE) with AJAX polling fallback
+5. Results aggregated, displayed, and exportable as JSON or SARIF 2.1.0
+
+### Optional Hash-Lookup Scanners
+
+To enable privacy-preserving (hash-only, no file uploads) external lookups, configure `.env`:
+
+```env
+ENABLE_MALWAREBAZAAR=true
+MALWAREBAZAAR_AUTH_KEY=your_abuse_ch_auth_key
+VIRUSTOTAL_API_KEY=your_virustotal_api_key
+```
 
 ## Troubleshooting
 
