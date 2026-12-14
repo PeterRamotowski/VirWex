@@ -9,12 +9,26 @@ use phpMussel\Core\Scanner as phpMusselScanner;
 
 class PhpMusselAdapter implements ScannerAdapterInterface
 {
+    private static ?phpMusselLoader $sharedLoader = null;
+    private static ?phpMusselScanner $sharedScanner = null;
+    private static bool $sharedAttempted = false;
+
     private ?phpMusselLoader $loader = null;
     private ?phpMusselScanner $scanner = null;
     private bool $initialized = false;
 
     public function __construct()
     {
+        if (self::$sharedAttempted) {
+            $this->loader = self::$sharedLoader;
+            $this->scanner = self::$sharedScanner;
+            $this->initialized = ($this->loader !== null && $this->scanner !== null);
+            return;
+        }
+
+        self::$sharedAttempted = true;
+        $previousHandler = $this->getCurrentErrorHandler();
+
         try {
             if (!class_exists(phpMusselLoader::class)) {
                 $this->initialized = false;
@@ -44,6 +58,8 @@ class PhpMusselAdapter implements ScannerAdapterInterface
                 $this->scanner = new phpMusselScanner($this->loader);
                 $this->scanner->CalledFrom = 'API';
                 $this->initialized = true;
+                self::$sharedLoader = $this->loader;
+                self::$sharedScanner = $this->scanner;
             } catch (\Throwable $scannerError) {
                 $this->initialized = false;
                 $this->loader = null;
@@ -54,6 +70,8 @@ class PhpMusselAdapter implements ScannerAdapterInterface
             $this->loader = null;
             $this->scanner = null;
             $this->initialized = false;
+        } finally {
+            $this->restoreErrorHandlerIfChanged($previousHandler);
         }
     }
 
@@ -110,6 +128,10 @@ class PhpMusselAdapter implements ScannerAdapterInterface
                 );
             }
 
+            $loader->ScanResultsText = [];
+            $loader->Errors = [];
+
+            $previousHandler = $this->getCurrentErrorHandler();
             try {
                 $scanResult = $scanner->scan([$fileName => $filePath], 1);
             } catch (\Throwable $scanError) {
@@ -121,6 +143,8 @@ class PhpMusselAdapter implements ScannerAdapterInterface
                     microtime(true) - $startTime,
                     ['error' => 'phpMussel internal error: ' . $scanError->getMessage()]
                 );
+            } finally {
+                $this->restoreErrorHandlerIfChanged($previousHandler);
             }
 
             $executionTime = microtime(true) - $startTime;
@@ -400,5 +424,27 @@ class PhpMusselAdapter implements ScannerAdapterInterface
     {
         // Remove filename in brackets
         return preg_replace('/\s*\([^)]+\)\s*$/', '', $detection);
+    }
+
+    /**
+     * @return callable|null
+     */
+    private function getCurrentErrorHandler(): ?callable
+    {
+        $handler = set_error_handler(static fn (): bool => false);
+        restore_error_handler();
+
+        return $handler;
+    }
+
+    private function restoreErrorHandlerIfChanged(?callable $previousHandler): void
+    {
+        for ($i = 0; $i < 10; $i++) {
+            $current = $this->getCurrentErrorHandler();
+            if ($current === $previousHandler) {
+                break;
+            }
+            restore_error_handler();
+        }
     }
 }
