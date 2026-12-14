@@ -24,7 +24,7 @@ class FileUploadHandler
         $movedFile = $uploadedFile->move($this->uploadDir, $tempFileName);
         $tempFilePath = $movedFile->getPathname();
 
-        chmod($tempFilePath, 0644);
+        chmod($tempFilePath, 0640);
 
         $this->validateFile($tempFilePath);
 
@@ -41,7 +41,7 @@ class FileUploadHandler
     private function ensureUploadDirectoryExists(): void
     {
         if (!is_dir($this->uploadDir)) {
-            mkdir($this->uploadDir, 0777, true);
+            mkdir($this->uploadDir, 0750, true);
         }
     }
 

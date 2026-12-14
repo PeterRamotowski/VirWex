@@ -1,5 +1,6 @@
 {
     "name": "virwex/virwex",
+    "description": "VirWex - Multi-engine web virus scanner built on Symfony",
     "type": "project",
     "license": "GPL-2.0-only",
     "minimum-stability": "stable",
@@ -22,6 +23,7 @@
         "symfony/framework-bundle": "7.4.*",
         "symfony/messenger": "7.4.*",
         "symfony/process": "7.4.*",
+        "symfony/rate-limiter": "7.4.*",
         "symfony/redis-messenger": "7.4.*",
         "symfony/runtime": "7.4.*",
         "symfony/translation": "7.4.*",

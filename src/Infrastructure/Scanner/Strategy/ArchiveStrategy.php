@@ -79,7 +79,7 @@ class ArchiveStrategy implements ScanStrategyInterface
         }
 
         $extension = strtolower(pathinfo($target, PATHINFO_EXTENSION));
-        return in_array($extension, ['zip', 'tar', 'gz', '7z', 'rar']);
+        return in_array($extension, ['zip', 'tar', 'gz'], true);
     }
 
     private function extractArchive(string $archivePath, int $maxSize): ?string
@@ -108,10 +108,25 @@ class ArchiveStrategy implements ScanStrategyInterface
             return null;
         }
 
-        // Check for zip bombs
+        // Check for zip bombs, Zip-Slip path traversal, and symlinks
         $totalUncompressed = 0;
         for ($i = 0; $i < $zip->numFiles; $i++) {
             $stat = $zip->statIndex($i);
+            if ($stat === false || !$this->isSafeArchiveEntryPath($stat['name'])) {
+                $zip->close();
+                return null;
+            }
+
+            // Reject Unix symlinks inside ZIP archives
+            $opsys = 0;
+            $attr = 0;
+            if ($zip->getExternalAttributesIndex($i, $opsys, $attr)) {
+                if ($opsys === \ZipArchive::OPSYS_UNIX && (($attr >> 16) & 0xF000) === 0xA000) {
+                    $zip->close();
+                    return null;
+                }
+            }
+
             $totalUncompressed += $stat['size'];
 
             if ($totalUncompressed > $maxSize) {
@@ -131,9 +146,25 @@ class ArchiveStrategy implements ScanStrategyInterface
         try {
             $phar = new \PharData($tarPath);
 
-            // Simple heuristic to check for tar bombs
-            if (filesize($tarPath) * 10 > $maxSize) {
-                return null;
+            // Check for tar bombs, path traversal, and symlinks
+            $totalUncompressed = 0;
+            $pharPrefix = 'phar://' . str_replace('\\', '/', realpath($tarPath) ?: $tarPath) . '/';
+
+            /** @var \PharFileInfo $file */
+            foreach (new \RecursiveIteratorIterator($phar) as $file) {
+                $entryPath = str_replace('\\', '/', $file->getPathname());
+                if (str_starts_with($entryPath, $pharPrefix)) {
+                    $entryPath = substr($entryPath, strlen($pharPrefix));
+                }
+
+                if (!$this->isSafeArchiveEntryPath($entryPath) || $file->isLink()) {
+                    return null;
+                }
+
+                $totalUncompressed += $file->getSize();
+                if ($totalUncompressed > $maxSize) {
+                    return null;
+                }
             }
 
             $phar->extractTo($extractPath);
@@ -141,6 +172,28 @@ class ArchiveStrategy implements ScanStrategyInterface
         } catch (\Exception $e) {
             return null;
         }
+    }
+
+    private function isSafeArchiveEntryPath(string $entryName): bool
+    {
+        if ($entryName === '' || str_contains($entryName, "\0")) {
+            return false;
+        }
+
+        $normalized = str_replace('\\', '/', $entryName);
+
+        // Reject absolute paths or Windows drive prefixes
+        if (str_starts_with($normalized, '/') || preg_match('/^[a-zA-Z]:/', $normalized) === 1) {
+            return false;
+        }
+
+        foreach (explode('/', $normalized) as $segment) {
+            if ($segment === '..') {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     private function flattenResults(array $results): array

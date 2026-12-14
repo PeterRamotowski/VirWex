@@ -10,6 +10,10 @@ services:
       - COMPOSER_ALLOW_SUPERUSER=1
       - COMPOSER_CACHE_DIR=/var/www/html/var/composer-cache
     user: "${UID:-1000}:${GID:-1000}"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     volumes:
       - .:/var/www/html
       - malware_temp:/tmp/malware_scan
@@ -71,6 +75,10 @@ services:
     environment:
       - HOME=/var/www/html
     user: "${UID:-1000}:${GID:-1000}"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     volumes:
       - .:/var/www/html
       - malware_temp:/tmp/malware_scan
