@@ -77,7 +77,40 @@ FROM base AS scr34m-stage
 RUN git clone https://github.com/scr34m/php-malware-scanner.git /opt/scr34m-scanner && \
     chmod +x /opt/scr34m-scanner/scan.php
 
+FROM base AS extra-scanners-stage
+
+ARG YARAX_VERSION=1.25.0
+ARG TRIVY_VERSION=0.77.0
+
+RUN apt-get update && apt-get install -y \
+    python3 \
+    python3-venv \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install YARA-X (yr)
+RUN curl -fsSL "https://github.com/VirusTotal/yara-x/releases/download/v${YARAX_VERSION}/yara-x-v${YARAX_VERSION}-x86_64-unknown-linux-gnu.tar.gz" \
+    | tar -xz -C /usr/local/bin yr && \
+    chmod +x /usr/local/bin/yr
+
+# Install YARA-Forge Core rules
+RUN mkdir -p /opt/yara-forge && \
+    curl -fsSL "https://github.com/YARAHQ/yara-forge/releases/latest/download/yara-forge-rules-core.zip" -o /tmp/yara-forge-core.zip && \
+    unzip -q /tmp/yara-forge-core.zip -d /tmp/yara-forge-extract && \
+    find /tmp/yara-forge-extract -name '*.yar' -exec cp {} /opt/yara-forge/yara-rules-core.yar \; && \
+    rm -rf /tmp/yara-forge-core.zip /tmp/yara-forge-extract
+
+# Install Trivy
+RUN curl -fsSL "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz" \
+    | tar -xz -C /usr/local/bin trivy && \
+    chmod +x /usr/local/bin/trivy
+
+# Install oletools (mraptor / olevba) in isolated venv
+RUN python3 -m venv /opt/oletools-venv && \
+    /opt/oletools-venv/bin/pip install --no-cache-dir oletools
+
 FROM base AS production
+
+RUN apt-get update && apt-get install -y python3 && rm -rf /var/lib/apt/lists/*
 
 COPY --from=clamav-stage /usr/bin/clamscan /usr/bin/clamscan
 COPY --from=clamav-stage /usr/bin/clamdscan /usr/bin/clamdscan
@@ -93,6 +126,11 @@ COPY --from=yara-stage /opt/php-malware-finder /opt/php-malware-finder
 RUN ln -s /opt/php-malware-finder/php-malware-finder /usr/local/bin/php-malware-finder
 
 COPY --from=scr34m-stage /opt/scr34m-scanner /opt/scr34m-scanner
+
+COPY --from=extra-scanners-stage /usr/local/bin/yr /usr/local/bin/yr
+COPY --from=extra-scanners-stage /opt/yara-forge /opt/yara-forge
+COPY --from=extra-scanners-stage /usr/local/bin/trivy /usr/local/bin/trivy
+COPY --from=extra-scanners-stage /opt/oletools-venv /opt/oletools-venv
 
 COPY --from=composer-stage /app /var/www/html
 

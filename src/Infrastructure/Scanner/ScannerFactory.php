@@ -3,10 +3,15 @@
 namespace App\Infrastructure\Scanner;
 
 use App\Infrastructure\Scanner\Adapter\ClamAvAdapter;
+use App\Infrastructure\Scanner\Adapter\DocumentAnalyzerAdapter;
+use App\Infrastructure\Scanner\Adapter\MalwareBazaarAdapter;
 use App\Infrastructure\Scanner\Adapter\PhpAntimalwareScannerAdapter;
 use App\Infrastructure\Scanner\Adapter\PhpMalwareFinderAdapter;
 use App\Infrastructure\Scanner\Adapter\PhpMusselAdapter;
 use App\Infrastructure\Scanner\Adapter\Scr34mMalwareScannerAdapter;
+use App\Infrastructure\Scanner\Adapter\TrivyAdapter;
+use App\Infrastructure\Scanner\Adapter\VirusTotalAdapter;
+use App\Infrastructure\Scanner\Adapter\YaraXAdapter;
 use App\Infrastructure\Scanner\ScannerAdapterInterface;
 
 class ScannerFactory
@@ -19,6 +24,11 @@ class ScannerFactory
         PhpMusselAdapter $phpMussel,
         ClamAvAdapter $clamAv,
         PhpAntimalwareScannerAdapter $phpAntimalware,
+        ?YaraXAdapter $yaraX = null,
+        ?TrivyAdapter $trivy = null,
+        ?DocumentAnalyzerAdapter $documentAnalyzer = null,
+        ?MalwareBazaarAdapter $malwareBazaar = null,
+        ?VirusTotalAdapter $virusTotal = null,
     ) {
         $this->scanners = [
             'php_malware_finder' => $phpMalwareFinder,
@@ -27,6 +37,22 @@ class ScannerFactory
             'clamav' => $clamAv,
             'php_antimalware' => $phpAntimalware,
         ];
+
+        if ($yaraX !== null) {
+            $this->scanners['yara_x'] = $yaraX;
+        }
+        if ($trivy !== null) {
+            $this->scanners['trivy'] = $trivy;
+        }
+        if ($documentAnalyzer !== null) {
+            $this->scanners['document_analyzer'] = $documentAnalyzer;
+        }
+        if ($malwareBazaar !== null) {
+            $this->scanners['malware_bazaar'] = $malwareBazaar;
+        }
+        if ($virusTotal !== null) {
+            $this->scanners['virustotal'] = $virusTotal;
+        }
     }
 
     public function createScanner(string $scannerType): ScannerAdapterInterface

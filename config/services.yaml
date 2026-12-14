@@ -36,12 +36,22 @@ services:
             - '@App\Infrastructure\Scanner\Adapter\PhpMusselAdapter'
             - '@App\Infrastructure\Scanner\Adapter\ClamAvAdapter'
             - '@App\Infrastructure\Scanner\Adapter\PhpAntimalwareScannerAdapter'
+            - '@App\Infrastructure\Scanner\Adapter\YaraXAdapter'
+            - '@App\Infrastructure\Scanner\Adapter\TrivyAdapter'
+            - '@App\Infrastructure\Scanner\Adapter\DocumentAnalyzerAdapter'
+            - '@App\Infrastructure\Scanner\Adapter\MalwareBazaarAdapter'
+            - '@App\Infrastructure\Scanner\Adapter\VirusTotalAdapter'
 
     App\Infrastructure\Scanner\Adapter\PhpMalwareFinderAdapter: ~
     App\Infrastructure\Scanner\Adapter\Scr34mMalwareScannerAdapter: ~
     App\Infrastructure\Scanner\Adapter\PhpMusselAdapter: ~
     App\Infrastructure\Scanner\Adapter\ClamAvAdapter: ~
     App\Infrastructure\Scanner\Adapter\PhpAntimalwareScannerAdapter: ~
+    App\Infrastructure\Scanner\Adapter\YaraXAdapter: ~
+    App\Infrastructure\Scanner\Adapter\TrivyAdapter: ~
+    App\Infrastructure\Scanner\Adapter\DocumentAnalyzerAdapter: ~
+    App\Infrastructure\Scanner\Adapter\MalwareBazaarAdapter: ~
+    App\Infrastructure\Scanner\Adapter\VirusTotalAdapter: ~
 
     App\Infrastructure\Scanner\Strategy\SingleFileStrategy: ~
     App\Infrastructure\Scanner\Strategy\MultipleFilesStrategy: ~
