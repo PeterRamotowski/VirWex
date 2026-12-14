@@ -1,4 +1,5 @@
 let statusCheckInterval = null;
+let statusEventSource = null;
 
 const ViewState = {
     IDLE: 'idle',
@@ -119,6 +120,18 @@ function displayResults(data) {
         setViewState(ViewState.RESULTS);
         contentDiv.innerHTML = '';
 
+        if (data.scan_id) {
+            const exportBar = document.createElement('div');
+            exportBar.className = 'export-actions';
+            exportBar.style.marginBottom = '12px';
+            exportBar.innerHTML = `
+                <a class="export-btn" href="/scanner/status/${encodeURIComponent(data.scan_id)}/export/json" download>Export JSON</a>
+                &nbsp;|&nbsp;
+                <a class="export-btn" href="/scanner/status/${encodeURIComponent(data.scan_id)}/export/sarif" download>Export SARIF</a>
+            `;
+            contentDiv.appendChild(exportBar);
+        }
+
         Object.entries(data.results).forEach(([target, results]) => {
             const groupedResults = groupResultsByFile(results);
             Object.entries(groupedResults).forEach(([filePath, fileResults]) => {
@@ -129,6 +142,37 @@ function displayResults(data) {
 }
 
 function startAutoStatusCheck(scanId) {
+    stopAutoStatusCheck();
+
+    if (typeof EventSource !== 'undefined') {
+        statusEventSource = new EventSource(`/scanner/status/${encodeURIComponent(scanId)}/stream`);
+
+        statusEventSource.addEventListener('status', function (event) {
+            try {
+                const data = JSON.parse(event.data);
+                handleScanStatusUpdate(scanId, data);
+            } catch (e) {
+                console.warn('Failed to parse SSE status payload:', e);
+            }
+        });
+
+        statusEventSource.addEventListener('timeout', function () {
+            stopAutoStatusCheck();
+            startPollingFallback(scanId);
+        });
+
+        statusEventSource.onerror = function () {
+            stopAutoStatusCheck();
+            startPollingFallback(scanId);
+        };
+
+        return;
+    }
+
+    startPollingFallback(scanId);
+}
+
+function startPollingFallback(scanId) {
     if (statusCheckInterval) {
         clearInterval(statusCheckInterval);
     }
@@ -141,9 +185,43 @@ function startAutoStatusCheck(scanId) {
 }
 
 function stopAutoStatusCheck() {
+    if (statusEventSource) {
+        statusEventSource.close();
+        statusEventSource = null;
+    }
     if (statusCheckInterval) {
         clearInterval(statusCheckInterval);
         statusCheckInterval = null;
+    }
+}
+
+function handleScanStatusUpdate(scanId, data) {
+    const contentDiv = document.getElementById('results-content');
+    const statusContentDiv = document.getElementById('scan-status-content');
+
+    if (data.status === 'completed' && data.results) {
+        stopAutoStatusCheck();
+        contentDiv.innerHTML = `<h4>${t('scan.completed', 'Scan completed')}</h4>`;
+        displayResults({ scan_id: data.scan_id || scanId, results: data.results });
+    } else if (data.status === 'failed') {
+        stopAutoStatusCheck();
+        setViewState(ViewState.RESULTS);
+        contentDiv.innerHTML = `
+            <div class="alert alert-danger">
+                <h4>${t('scan.failed', 'Scan failed')}</h4>
+                <p>${data.error || t('error.scan_occurred', 'An error occurred during scanning')}</p>
+            </div>
+        `;
+    } else {
+        setViewState(ViewState.STATUS_CHECK);
+        statusContentDiv.innerHTML = `
+            <div class="alert alert-info">
+                <h4>${t('scan.status', 'Scan status')}: ${data.status}</h4>
+                <p><strong>${t('scan.id', 'Scan ID')}:</strong> ${data.scan_id}</p>
+                <p>${t('scan.still_processing', 'Scan is still')} ${data.status}. ${t('scan.checking_auto', 'Checking automatically...')}</p>
+                <button onclick="checkScanStatus('${scanId}')">${t('scan.refresh_status', 'Refresh Status')}</button>
+            </div>
+        `;
     }
 }
 
@@ -151,33 +229,7 @@ function checkScanStatus(scanId, isAutoCheck = false) {
     fetch(`/scanner/status/${scanId}`)
         .then(response => response.json())
         .then(data => {
-            const contentDiv = document.getElementById('results-content');
-            const statusContentDiv = document.getElementById('scan-status-content');
-
-            if (data.status === 'completed' && data.results) {
-                stopAutoStatusCheck();
-                contentDiv.innerHTML = `<h4>${t('scan.completed', 'Scan completed')}</h4>`;
-                displayResults({ results: data.results });
-            } else if (data.status === 'failed') {
-                stopAutoStatusCheck();
-                setViewState(ViewState.RESULTS);
-                contentDiv.innerHTML = `
-                    <div class="alert alert-danger">
-                        <h4>${t('scan.failed', 'Scan failed')}</h4>
-                        <p>${data.error || t('error.scan_occurred', 'An error occurred during scanning')}</p>
-                    </div>
-                `;
-            } else {
-                setViewState(ViewState.STATUS_CHECK);
-                statusContentDiv.innerHTML = `
-                    <div class="alert alert-info">
-                        <h4>${t('scan.status', 'Scan status')}: ${data.status}</h4>
-                        <p><strong>${t('scan.id', 'Scan ID')}:</strong> ${data.scan_id}</p>
-                        <p>${t('scan.still_processing', 'Scan is still')} ${data.status}. ${t('scan.checking_auto', 'Checking automatically...')}</p>
-                        <button onclick="checkScanStatus('${scanId}')">${t('scan.refresh_status', 'Refresh Status')}</button>
-                    </div>
-                `;
-            }
+            handleScanStatusUpdate(scanId, data);
         })
         .catch(error => {
             if (!isAutoCheck) {

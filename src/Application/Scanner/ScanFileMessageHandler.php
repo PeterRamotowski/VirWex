@@ -52,7 +52,13 @@ class ScanFileMessageHandler
                 'results' => $responseData,
             ]);
 
-            $this->checkAndFinalizeScan($scanId, $message->getTotalScanners(), $message->getOriginalFilename(), $filePath);
+            $this->checkAndFinalizeScan(
+                $scanId,
+                $message->getTotalScanners(),
+                $message->getOriginalFilename(),
+                $filePath,
+                $message->getOptions()
+            );
 
         } catch (\Exception $e) {
             $this->logger->error('Async scan with scanner failed', [
@@ -68,14 +74,25 @@ class ScanFileMessageHandler
                 'error' => $e->getMessage(),
             ]);
 
-            $this->checkAndFinalizeScan($scanId, $message->getTotalScanners(), $message->getOriginalFilename(), $filePath);
+            $this->checkAndFinalizeScan(
+                $scanId,
+                $message->getTotalScanners(),
+                $message->getOriginalFilename(),
+                $filePath,
+                $message->getOptions()
+            );
 
             throw $e;
         }
     }
 
-    private function checkAndFinalizeScan(string $scanId, int $totalScanners, string $originalFilename, string $filePath): void
-    {
+    private function checkAndFinalizeScan(
+        string $scanId,
+        int $totalScanners,
+        string $originalFilename,
+        string $filePath,
+        array $options = []
+    ): void {
         $scannerStatuses = $this->scanStatusRepository->getAllScannerStatuses($scanId);
         
         $completedCount = 0;
@@ -107,14 +124,28 @@ class ScanFileMessageHandler
 
         $overallStatus = $completedCount > 0 ? 'completed' : 'failed';
 
+        $sha256 = is_string($options['sha256'] ?? null) ? $options['sha256'] : null;
+        $scannerTypes = is_array($options['scanner_types'] ?? null) ? $options['scanner_types'] : [];
+
         $this->scanStatusRepository->updateOverallScanStatus($scanId, $overallStatus, [
             'completed_at' => time(),
             'results' => $aggregatedResults,
             'original_filename' => $originalFilename,
+            'sha256' => $sha256,
             'scanners_completed' => $completedCount,
             'scanners_failed' => $failedCount,
             'scanners_total' => $totalScanners,
         ]);
+
+        if ($overallStatus === 'completed' && $sha256 !== null && !empty($scannerTypes)) {
+            $this->scanStatusRepository->cacheScanByHash(
+                $sha256,
+                $scannerTypes,
+                $aggregatedResults,
+                $completedCount,
+                $failedCount
+            );
+        }
 
         if (file_exists($filePath) && strpos($filePath, '/var/temp/') !== false) {
             @unlink($filePath);
